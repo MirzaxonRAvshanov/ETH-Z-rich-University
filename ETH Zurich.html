@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta charset="UTF-8">
+    <link rel="stylesheet" href="style1.css">
+<title>ETH Zurich Dashboard</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+header{
+    background:linear-gradient(90deg,#4f46e5,#9333ea);
+    padding:25px;
+    text-align:center;
+    color:white;
+}
+  .company-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:20px;
+  margin-top:15px;
+  text-align:center;
+}
+.company{
+  background:#020617;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.4);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.company:hover{
+  transform:translateY(-5px) scale(1.05);
+  box-shadow:0 0 20px rgba(79,70,229,0.6);
+}
+.company img{
+  width:60px;
+  height:60px;
+  filter:invert(1); /* qorong‘i fon uchun */
+}
+.company p{
+  margin-top:8px;
+  color:#c7d2fe;
+  font-weight:bold;
+}
+.topnav{
+  background:#020617;
+  padding:10px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+.nav-links{
+  display:flex;
+  flex-wrap:wrap;
+}
+.nav-links a{
+  color:#a5b4fc;
+  margin:0 10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.nav-links a:hover{color:white}
+
+.user-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.user-box img{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+}
+.box{
+    background:#020617;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.6);
+}
+  @media (max-width:768px){
+  nav a{display:block;margin:8px 0}
+  .grid{grid-template-columns:1fr}
+  header h1{font-size:22px}
+}
+h2,h3{color:#c7d2fe;}
+select,input,button{
+    padding:8px;
+    border-radius:6px;
+    border:none;
+    margin-top:5px;
+}
+.button{
+    background:#4f46e5;
+    color:white;
+    cursor:pointer;
+}
+button:hover{background:#6366f1;}
+textarea{width:100%;height:80px;border-radius:8px;}
+    .user-box{
+  float:right;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-right:10px;
+}
+.user-box img{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  cursor:pointer;
+}
+#username{
+  color:#e5e7eb;
+  font-weight:bold;
+}
+    footer{
+  text-align:center;
+  color:#9ca3af;
+  padding:15px;
+  font-size:14px;
+  background:#020617;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ETH Zurich Universiteti – Interaktiv Dashboard</h1>
+<p>Dunyoning eng nufuzli texnika universitetlaridan biri</p>
+    
+</header>
+
+<nav class="topnav">
+    <div class="user-box">
+  <div class="nav-links">
+    <a href="#about">Universitet</a>
+    <a href="#faculties">Fakultetlar</a>
+    <a href="#jobs">Kompaniyalar</a>
+    <a href="#salary">Oylik</a>
+    <a href="#assistant">Savol-Javob</a>
+  </div>
+
+  <div class="user-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="user">
+    <span id="username"></span>
+  </div>
+</nav>
+
+<div class="container">
+
+<section id="about" class="box">
+<h2>ETH Zurich haqida</h2>
+<p>
+ETH Zurich 1855-yilda Shveytsariya hukumati tomonidan tashkil etilgan.
+U Yevropaning eng kuchli ilmiy va texnologik markazlaridan biri hisoblanadi.
+Bu yerda fizika, matematika, informatika, muhandislik, biologiya va kimyo
+sohalarida yetakchi tadqiqotlar olib boriladi.
+</p>
+<p>
+ETH Zurich bilan bog‘liq 22 nafar Nobel mukofoti laureati mavjud.
+Eng mashhuri — Albert Einstein.
+</p>
+<p>
+Universitet Shveytsariyaning Zurich shahrida joylashgan.
+Shahar innovatsiya, bank, ilm-fan va texnologiya markazi hisoblanadi.
+</p>
+</section>
+
+<section id="faculties" class="box">
+<h2>🎓 16 ta Fakultet uchun kerakli darajalar!</h2>
+<select id="facultySelect" onchange="showFaculty()">
+<option value="">— Tanlang —</option>
+<option value="cs">Informatika</option>
+<option value="physics">Fizika</option>
+<option value="math">Matematika</option>
+<option value="mech">Mexanika</option>
+<option value="elec">Elektr</option>
+<option value="chem">Kimyo</option>
+<option value="bio">Biologiya</option>
+<option value="arch">Arxitektura</option>
+<option value="civil">Qurilish</option>
+<option value="env">Atrof-muhit</option>
+<option value="it">Axborot texnologiya</option>
+<option value="robot">Robototexnika</option>
+<option value="nano">Nanotexnologiya</option>
+<option value="geo">Geologiya</option>
+<option value="eco">Iqtisod</option>
+<option value="pharma">Farmatsiya</option>
+</select>
+
+<p id="facultyInfo"></p>
+</section>
+
+<section id="jobs" class="box">
+<h2>🏢 ETH bitiruvchilari ishlaydigan kompaniyalar</h2>
+
+<div class="company-grid">
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/google" alt="Google">
+    <p>Google</p>
+  </div>
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/microsoft" alt="Microsoft">
+    <p>Microsoft</p>
+  </div>
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/amazon" alt="Amazon">
+    <p>Amazon</p>
+  </div>
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/apple" alt="Apple">
+    <p>Apple</p>
+  </div>
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/meta" alt="Meta">
+    <p>Meta</p>
+  </div>
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/abb" alt="ABB">
+    <p>ABB</p>
+  </div>
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/siemens" alt="Siemens">
+    <p>Siemens</p>
+  </div>
+  <div class="company">
+    <img src="https://cdn.simpleicons.org/roche" alt="Roche">
+    <p>Roche</p>
+  </div>
+
+</div>
+</section>
+
+<section id="salary" class="box">
+<h2>💰 O‘rtacha oyliklar</h2>
+<ul>
+<li>Dasturiy Taʼminit muhandisi: 7 000 – 10 000 CHF</li>
+<li>Sunʼiy intellekt/maʼlumotlar olimi: 8 000 – 12 000 CHF</li>
+<li>Mashinasozlik: 6 500 – 9 000 CHF</li>
+<li>Elektrosozlik: 7 000 – 9 500 CHF</li>
+<li>Tadqiqotchi olim: 6 000 – 8 500 CHF</li>
+<li>Miqdoriy tahlilchi: 9 000 – 14 000 CHF</li>
+</ul>
+</section>
+
+<section class="box" id=>
+<h3>💵 Maosh kalkulyatori</h3>
+<select id="job">
+<option value="7000">Dasturiy Taʼminot muhandisi</option>
+<option value="8500">Sunʼiy intellekt/maʼlumotlar olimi</option>
+<option value="6500">Mashinasozlik</option>
+<option value="7000">Elektrosozlik</option>
+<option value="6000">Tadqiqotchi olim</option>
+<option value="9000">Miqdoriy tahlilchi</option>
+</select>
+<br><br>
+<input type="number" id="exp" placeholder="Tajriba (yil)">
+<br><br>
+<button onclick="calcSala()">Hisobla</button>
+<p id="result"></p>
+    
+</section>
+
+<section id="assistant" class="box">
+<h2>🤖 ETH Smart Assistant</h2>
+<textarea id="q" placeholder="Savolingni yoz..."></textarea><br><br>
+<button onclick="ask()">Yubor</button>
+<p id="a"></p>
+    <p id="salResult"></p>
+</div>
+<div>
+<canvas id="chart"></canvas>
+</div>
+</section>
+
+</div>
+
+<script>
+/* ===== AUTH GUARD ===== */
+let currentUser = localStorage.getItem("user");
+if(!currentUser){
+  window.location.href = "login.html"; // login fayling nomi
+}
+function showFaculty(){
+let f=document.getElementById("facultySelect").value;
+let out="";
+if(f=="cs") out="Informatika → Matematika A+, Fizika A, Informatika A, Ingliz tili C1+";
+if(f=="physics") out="Fizika → Fizika A+, Matematika A+, Informatika A, Ingliz tili C1+";
+if(f=="math") out="Matematika → Matematika A+, Informatika A+, Fizika A, Ingliz tili C1+";
+if(f=="mech") out="Mexanika → Fizika A+, Matematika A+, Informatika A, Ingliz tili C1";
+if(f=="elec") out="Elektr → Fizika A+, Matematika A+, Informatika A, Ingliz tili C1";
+if(f=="chem") out="Kimyo → Kimyo A+, Matematika A, Fizika A, Ingliz tili C1";
+if(f=="bio") out="Biologiya → Biologiya A+, Kimyo A, Matematika B+, Ingliz tili C1";
+if(f=="arch") out="Arxitektura → Matematika A, Fizika B+, Chizmachilik A, Ingliz tili C1";
+if(f=="civil") out="Qurilish → Matematika A+, Fizika A, Informatika B+, Ingliz tili C1";
+if(f=="env") out="Atrof-muhit → Biologiya A, Kimyo A, Matematika B+, Ingliz tili C1";
+if(f=="it") out="IT → Matematika A+, Informatika A+, Fizika A, Ingliz tili C1+";
+if(f=="robot") out="Robototexnika → Fizika A+, Matematika A+, Informatika A+, Ingliz tili C1";
+if(f=="nano") out="Nanotexnologiya → Fizika A+, Kimyo A, Matematika A, Ingliz tili C1";
+if(f=="geo") out="Geologiya → Geografiya A, Fizika B+, Kimyo B+, Ingliz tili C1";
+if(f=="eco") out="Iqtisod → Matematika A+, Informatika A, Ingliz tili C1+, Iqtisod asoslari A";
+if(f=="pharma") out="Farmatsiya → Kimyo A+, Biologiya A+, Matematika A, Ingliz tili C1";
+document.getElementById("facultyInfo").innerText=out;
+}
+
+    document.getElementById("username").innerText =
+  localStorage.getItem("user") || "Guest";
+
+function calcSalary(){
+let base=parseInt(document.getElementById("job").value);
+let exp=parseInt(document.getElementById("exp").value||0);
+let total=base + exp*500;
+document.getElementById("result").innerText="Taxminiy oylik: "+total+" CHF";
+}
+
+
+  const knowledge = [
+{k:["qayer","joylash"],v:"ETH Zurich Shveytsariyaning Zurich shahrida joylashgan."},
+{k:["qachon","tashkil"],v:"ETH Zurich 1855-yilda tashkil etilgan."},
+{k:["nobel"],v:"ETH Zurich bilan bog‘liq 22 Nobel laureati mavjud."},
+{k:["einstein"],v:"Albert Einstein ETH Zurichda tahsil olgan va ishlagan."},
+{k:["nechta","fakultet"],v:"ETH Zurichda 16 ta asosiy fakultet mavjud."},
+{k:["ranking"],v:"ETH Zurich doimiy ravishda dunyo top-10 texnika universitetlari ichida."},
+{k:["kampus"],v:"ETH Zurich Zentrum va Hönggerberg kampuslariga ega."},
+{k:["talaba","soni"],v:"ETH Zurichda 25 000 dan ortiq talaba o‘qiydi."},
+{k:["xorijiy"],v:"Talabalarning 40% xorijiy davlatlardan."},
+{k:["asosiy","tillar"],v:"Asosan ingliz va nemis tillarida ta’lim beriladi."},
+
+{k:["kutubxona"],v:"ETH Library Yevropadagi eng yirik ilmiy kutubxonalardan biridir."},
+{k:["laboratoriya"],v:"Har bir fakultetda zamonaviy laboratoriyalar mavjud."},
+{k:["sport"],v:"Talabalar uchun sport markazlari va klublar mavjud."},
+{k:["startap"],v:"ETH Zurichdan 500 dan ortiq startaplar tashkil etilgan."},
+{k:["innovation"],v:"ETH innovatsiya va texnologiya transfer markaziga ega."},
+{k:["professor"],v:"Ko‘plab professorlar xalqaro mukofotlarga ega."},
+{k:["eth"],v:"ETH – Swiss Federal Institute of Technology Zurich degani."},
+{k:["alumni"],v:"ETH alumni tarmog‘i dunyo bo‘ylab kuchli."},
+{k:["network"],v:"Talabalar professional networking qiladi."},
+{k:["security"],v:"Kampuslar juda xavfsiz."},
+
+{k:["diplom"],v:"ETH diplomi butun dunyoda tan olinadi."},
+{k:["exchange"],v:"Almashinuv dasturlari mavjud."},
+{k:["semester"],v:"O‘qish 2 semestrdan iborat."},
+{k:["credit"],v:"ECTS kredit tizimi qo‘llaniladi."},
+{k:["wifi"],v:"Kampus bo‘ylab bepul Wi-Fi mavjud."},
+{k:["email"],v:"Talabalarga ETH email beriladi."},
+{k:["project"],v:"Talabalar jamoaviy loyihalar qiladi."},
+{k:["thesis"],v:"Oxirida diplom ishi yoziladi."},
+{k:["graduation"],v:"Bitiruv marosimi o‘tkaziladi."},
+
+{k:["fizika"],v:"Fizika fakulteti dunyodagi eng kuchlilaridan biri."},
+{k:["matematika"],v:"Matematika ETH’ning asosiy kuchli yo‘nalishi."},
+{k:["informatika"],v:"Informatika bo‘yicha ETH Yevropada yetakchi."},
+{k:["kimyo"],v:"Kimyo laboratoriyalari zamonaviy."},
+{k:["biologiya"],v:"Biologiya va bioinformatika kuchli."},
+{k:["mexanika"],v:"Mexanika muhandisligi yuqori reytingda."},
+{k:["elektr"],v:"Elektr muhandisligi innovatsion."},
+{k:["arxitektura"],v:"Arxitektura dizaynga yo‘naltirilgan."},
+{k:["qurilish"],v:"Qurilish muhandisligi kuchli."},
+{k:["atrof"],v:"Atrof-muhit fanlari global muammolarni o‘rganadi."},
+
+{k:["robot"],v:"Robototexnika sun’iy intellekt bilan integratsiyalashgan."},
+{k:["nano"],v:"Nanotexnologiya laboratoriyalari mavjud."},
+{k:["geo"],v:"Geologiya yer resurslarini o‘rganadi."},
+{k:["eco"],v:"Iqtisod matematik modellar asosida."},
+{k:["pharma"],v:"Farmatsiya tibbiyotga yo‘naltirilgan."},
+
+{k:["tarix"],v:"ETH 170 yildan ortiq tarixga ega."},
+{k:["missiya"],v:"ETH ilm-fan orqali jamiyatga xizmat qiladi."},
+{k:["xalqaro"],v:"ETH xalqaro tadqiqot markazi."},
+{k:["grant"],v:"Talabalarga ko‘plab grantlar mavjud."},
+{k:["eth4d"],v:"ETH4D rivojlanayotgan davlatlar uchun."},
+{k:["semp"],v:"SEMP almashinuv granti."},
+{k:["esop"],v:"ESOP to‘liq grant hisoblanadi."},
+{k:["social"],v:"Social Scholarship moliyaviy yordam beradi."},
+{k:["swiss"],v:"Swiss Government Excellence Scholarship mavjud."},
+
+{k:["dars"],v:"Darslar ma’ruza, seminar va labdan iborat."},
+{k:["imtihon"],v:"Semestr oxirida imtihonlar bo‘ladi."},
+{k:["baholash"],v:"Baholash loyiha va testlar asosida."},
+{k:["soat"],v:"Haftasiga 25–30 soat dars bo‘ladi."},
+{k:["online"],v:"Ba’zi darslar online o‘tiladi."},
+{k:["mentor"],v:"Talabalarga mentorlar yordam beradi."},
+{k:["research"],v:"Talabalar tadqiqotlarda qatnashadi."},
+{k:["lab"],v:"Har hafta laboratoriya mashg‘ulotlari bo‘ladi."},
+{k:["seminar"],v:"Seminarlar kichik guruhlarda o‘tiladi."},
+{k:["ta’lim"],v:"ETH ta’limi amaliy va nazariy uyg‘un."},
+    // --- 101–200 ---
+{k:["kirish"],v:"ETH Zurichga kirish juda raqobatli va tanlov asosida."},
+{k:["talab","sertifikat"],v:"Milliy sertifikat A/A+ darajada bo‘lishi kerak."},
+{k:["fizika","sertifikat"],v:"Fizika A+ talab etiladi."},
+{k:["matematika","sertifikat"],v:"Matematika A+ talab etiladi."},
+{k:["informatika","sertifikat"],v:"Informatika A darajada bo‘lishi kerak."},
+{k:["ielts"],v:"IELTS kamida 7.0 bo‘lishi kerak."},
+{k:["toefl"],v:"TOEFL iBT kamida 100 bo‘lishi kerak."},
+{k:["cefr"],v:"Nemiz tili kamida B2 daraja."},
+{k:["sat"],v:"SAT 1500+ tavsiya etiladi."},
+{k:["act"],v:"ACT 33+ yuqori baholanadi."},
+
+{k:["motivatsion","xat"],v:"Motivatsion xat sening maqsadingni tushuntiradi."},
+{k:["cv"],v:"CV akademik va loyiha tajribani ko‘rsatadi."},
+{k:["tavsiya"],v:"Tavsiya xati talab qilinishi mumkin."},
+{k:["hujjat"],v:"Barcha hujjatlar ingliz yoki nemis tilida bo‘lishi kerak."},
+{k:["deadline"],v:"Ariza topshirish odatda dekabr–yanvar."},
+{k:["online","ariza"],v:"Ariza ETH rasmiy sayti orqali topshiriladi."},
+{k:["intervyu"],v:"Ba’zi dasturlar intervyu talab qiladi."},
+{k:["test"],v:"Ba’zi fakultetlar qo‘shimcha test so‘rashi mumkin."},
+{k:["portfolio"],v:"Arxitektura uchun portfolio talab qilinadi."},
+{k:["baholash"],v:"Arizalar komissiya tomonidan baholanadi."},
+
+{k:["grant"],v:"ETH’da ko‘plab grant va stipendiyalar mavjud."},
+{k:["esop"],v:"ESOP – magistrlar uchun to‘liq grant."},
+{k:["social"],v:"Social Scholarship moliyaviy yordam beradi."},
+{k:["swiss"],v:"Swiss Government Excellence – PhD uchun."},
+{k:["eth4d"],v:"ETH4D ilmiy tadqiqot grantidir."},
+{k:["semp"],v:"SEMP – almashinuv granti."},
+{k:["mobility"],v:"Mobility grant chet elda o‘qish uchun."},
+{k:["part-time"],v:"Talabalar yarim stavkada ishlashi mumkin."},
+{k:["stipendiya"],v:"Stipendiya yashash xarajatlarini qoplaydi."},
+{k:["kontrakt"],v:"O‘qish shartnomasi imzolanadi."},
+
+{k:["viza"],v:"Xorijiy talabalar Shveytsariya vizasi olishi kerak."},
+{k:["sug‘urta"],v:"Tibbiy sug‘urta majburiy."},
+{k:["bank"],v:"Talabalar Shveytsariya bank hisob ochadi."},
+{k:["yashash"],v:"Talabalar yotoqxona yoki ijarada yashaydi."},
+{k:["kampus","uy"],v:"Kampus yaqinida yotoqxona bor."},
+{k:["narx"],v:"Yashash oyiga 800–1500 CHF."},
+{k:["ovqat"],v:"Ovqat oyiga 300–500 CHF."},
+{k:["transport"],v:"Transport uchun talaba chegirmalari bor."},
+{k:["sog‘liq"],v:"Kampusda tibbiy xizmat mavjud."},
+{k:["xavfsiz"],v:"Shahar juda xavfsiz."},
+
+{k:["dars","jadval"],v:"Darslar ertalabdan tushgacha."},
+{k:["imtihon","davri"],v:"Imtihonlar yanvar va iyunda."},
+{k:["ta’til"],v:"Yozgi va qishki ta’til mavjud."},
+{k:["dam"],v:"Talabalar sport va sayohat qiladi."},
+{k:["klub"],v:"Talabalar klublari mavjud."},
+{k:["festival"],v:"ETH’da ilmiy festival bo‘ladi."},
+{k:["mentor"],v:"Har bir talabaga mentor biriktiriladi."},
+{k:["amaliyot"],v:"Amaliyot kompaniyalarda o‘tiladi."},
+{k:["ishga"],v:"Bitiruvchilar tez ish topadi."},
+{k:["kelajak"],v:"ETH diplomi kuchli kelajak beradi."},
+    // --- 201–300 ---
+{k:["zurich"],v:"Zurich Shveytsariyaning eng yirik va xavfsiz shaharlaridan biri."},
+{k:["ijara"],v:"Talabalar ko‘pincha xonani ijaraga oladi."},
+{k:["uy","narx"],v:"Ijara oyiga 700–1200 CHF."},
+{k:["yotoqxona"],v:"Talabalar yotoqxonasi mavjud."},
+{k:["kommunal"],v:"Kommunal to‘lovlar oyiga 100–200 CHF."},
+{k:["internet"],v:"Kampus va uyda tezkor internet bor."},
+{k:["market"],v:"Zurichda Coop va Migros mashhur."},
+{k:["ovqat","narx"],v:"Bir ovqat 10–20 CHF."},
+{k:["kafe"],v:"Talabalar kafelari arzon."},
+{k:["transport"],v:"Tramvay va metro mavjud."},
+
+{k:["velosiped"],v:"Velosiped keng tarqalgan."},
+{k:["ob-havo"],v:"Qish sovuq, yoz mo‘tadil."},
+{k:["qor"],v:"Qishda qor yog‘adi."},
+{k:["tabiat"],v:"Ko‘llar va tog‘lar yaqin."},
+{k:["sayohat"],v:"Talabalar Yevropa bo‘ylab sayohat qiladi."},
+
+{k:["ish"],v:"Talabalar haftasiga 15 soat ishlashi mumkin."},
+{k:["soat","ish"],v:"Yarim stavka ruxsat etiladi."},
+{k:["maosh"],v:"Talaba soatiga 25–30 CHF oladi."},
+{k:["praktika"],v:"Amaliyot kompaniyalarda o‘tiladi."},
+{k:["full-time"],v:"Bitiruvdan so‘ng full-time ishlash mumkin."},
+
+{k:["google"],v:"Google Zurich ofisi mavjud."},
+{k:["microsoft"],v:"Microsoft Shveytsariyada ofisga ega."},
+{k:["amazon"],v:"Amazon AWS jamoasi bor."},
+{k:["meta"],v:"Meta AI laboratoriyasi mavjud."},
+{k:["abb"],v:"ABB sanoat texnologiyalarida yetakchi."},
+{k:["siemens"],v:"Siemens energetika va avtomatika bilan shug‘ullanadi."},
+{k:["roche"],v:"Roche farmatsevtika gigantidir."},
+{k:["ubs"],v:"UBS yirik bank hisoblanadi."},
+
+{k:["software"],v:"Software engineer 7k–10k CHF."},
+{k:["ai"],v:"AI mutaxassisi 8k–12k CHF."},
+{k:["data"],v:"Data scientist 8k–11k CHF."},
+{k:["quant"],v:"Quant analyst 10k–14k CHF."},
+{k:["mechanical"],v:"Mechanical engineer 6.5k–9k CHF."},
+
+{k:["shahar"],v:"Zurich yashash uchun qulay shahar."},
+{k:["madaniyat"],v:"Muzeylar va teatrlar bor."},
+{k:["til"],v:"Nemis asosiy til."},
+{k:["xalqaro"],v:"Ko‘p millatli muhit."},
+{k:["xavfsizlik"],v:"Juda xavfsiz."},
+
+{k:["sog‘liq"],v:"Tibbiyot tizimi yuqori darajada."},
+{k:["bank"],v:"Bank xizmatlari rivojlangan."},
+{k:["soliq"],v:"Soliq tizimi aniq."},
+{k:["qoidalar"],v:"Talabalar qoidalarga amal qiladi."},
+{k:["hayot"],v:"Talabalik hayoti faol va qiziqarli."},
+
+{k:["bitiruv"],v:"Bitiruv marosimi katta bayram."},
+{k:["alumni"],v:"Alumni tarmog‘i ish topishga yordam beradi."},
+{k:["network"],v:"Networking katta imkoniyat."},
+{k:["orzu"],v:"ETH — kelajak sari katta qadam."},
+{k:["muvaffaqiyat"],v:"ETH bitiruvchilari muvaffaqiyatli."},
+];
+
+function ask(){
+let q=document.getElementById("q").value.toLowerCase();
+let ans="Bu savol bo‘yicha aniq ma’lumot topilmadi.";
+for(let i of knowledge){
+for(let k of i.k){
+if(q.includes(k)){ans=i.v;}
+}}
+document.getElementById("a").innerText=ans;
+}
+function calc(){
+let base=+job.value;
+let exp=+document.getElementById("exp").value||0;
+let total=base+exp*600;
+salResult.innerText="Oylik: "+total+" CHF";
+
+new Chart(document.getElementById("chart"),{
+type:"bar",
+data:{
+labels:["Software","AI","Mechanical"],
+datasets:[{label:"CHF",data:[9000,11000,8000]}]
+}
+});
+}
+    function logout(){
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+</script>
+    <footer>©7-"B" sinf, M.Makh11y0kh0n7</footer>
+</body>
+
+</html>

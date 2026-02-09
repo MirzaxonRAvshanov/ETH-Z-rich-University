@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ETH Zürich Login</title>
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">ETH Zürich.</div>
+  <nav class="er">
+    <a href="#">Home</a>
+    <a href="#">Students</a>
+    <a href="#">Requirement</a>
+    <a href="#">About</a>
+  </nav>
+  <div class="auth">
+    <button class="btn dark" onclick="showLogin()">Sign In</button>
+    <button class="btn dark" onclick="showSignup()">Sign Up</button>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+  <p class="small">Don't have an account? 
+    <a href="#" onclick="showSignup()">Sign Up</a>
+  </p>
+  <h1>Login</h1>
+
+  <input id="loginUser" type="text" placeholder="Username or Email">
+  <input id="loginPass" type="password" placeholder="Password">
+  <button class="main-btn" onclick="login()">Sign In</button>
+
+  <div class="options">
+    <label><input type="checkbox"> Remember Me</label>
+    <a href="#">Forgot password?</a>
+  </div>
+</div>
+
+<!-- SIGN UP -->
+<div class="box hidden" id="signupBox">
+  <p class="small">Have an account? 
+    <a href="#" onclick="showLogin()">Login</a>
+  </p>
+  <h1>Sign Up</h1>
+
+  <div class="row">
+    <input id="first" type="text" placeholder="Firstname">
+    <input id="last" type="text" placeholder="Lastname">
+  </div>
+  <input id="username" type="text" placeholder="Username">
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button class="main-btn" onclick="register()">Register</button>
+
+  <div class="options">
+    <label><input type="checkbox"> Remember Me</label>
+    <a href="#">Terms & conditions</a>
+  </div>
+</div>
+
+<script>
+function showSignup(){
+  loginBox.classList.add("hidden");
+  signupBox.classList.remove("hidden");
+}
+function showLogin(){
+  signupBox.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+}
+
+/* REGISTER */
+function register(){
+  let user = username.value; // username ni saqlaymiz
+  let mail = email.value;    // email ni ham saqlaymiz
+  let pass = password.value;
+
+  if(user=="" || mail=="" || pass==""){
+    alert("Fill all fields!");
+    return;
+  }
+
+  // LocalStorage ga saqlash
+  localStorage.setItem("ethUser", user);   // username
+  localStorage.setItem("ethEmail", mail);  // email
+  localStorage.setItem("ethPass", pass);
+
+  alert("Account created! Now login.");
+  showLogin();
+}
+
+/* LOGIN */
+function login(){
+  let userInput = loginUser.value;
+  let pass = loginPass.value;
+
+  let savedUser = localStorage.getItem("ethUser");
+  let savedEmail = localStorage.getItem("ethEmail");
+  let savedPass = localStorage.getItem("ethPass");
+
+  if((userInput === savedUser || userInput === savedEmail) && pass === savedPass){
+    localStorage.setItem("user", userInput);
+    window.location.href = "ETH Zurich.html"; // dashboard
+  } else {
+    alert("Wrong username/email or password!");
+  }
+}
+</script>
+
+</body>
+</html>
